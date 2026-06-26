@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://qrbtmiohqiai"]
+
+[ext_resource type="Script" uid="uid://cywenywmbm1lc" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cmbp2nnnrwoqr" path="res://ball.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dp1a4365ykfhb" path="res://player.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b03kcvev7evow" path="res://wall.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://d3jmn8iujv30p" path="res://hud.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bcahlrmksdwk7" path="res://player2.tscn" id="6_7mycd"]
+
+[sub_resource type="Curve2D" id="Curve2D_h2yge"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 576, 16, 0, 0, 0, 0, 576, 608)
+}
+point_count = 2
+
+[node name="Main" type="Node" unique_id=472194305]
+script = ExtResource("1_0xm2m")
+ball_scene = ExtResource("2_h2yge")
+
+[node name="Player" parent="." unique_id=1042564302 instance=ExtResource("3_h2yge")]
+position = Vector2(196, 281)
+
+[node name="PlayerStartPosition" type="Marker2D" parent="." unique_id=260388829]
+
+[node name="BallPath" type="Path2D" parent="." unique_id=1037738314]
+curve = SubResource("Curve2D_h2yge")
+
+[node name="BallSpawnLocation" type="PathFollow2D" parent="BallPath" unique_id=1015722686]
+position = Vector2(576, 16)
+rotation = 1.5707964
+
+[node name="Wall" parent="." unique_id=106752612 instance=ExtResource("4_1bvp3")]
+position = Vector2(0, 300)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+
+[node name="Wall2" parent="." unique_id=507945406 instance=ExtResource("4_1bvp3")]
+position = Vector2(1160, 328)
+rotation = -1.5707964
+scale = Vector2(4, 4)
+
+[node name="Wall3" parent="." unique_id=1668202927 instance=ExtResource("4_1bvp3")]
+position = Vector2(584, 0)
+rotation = -3.1415927
+scale = Vector2(7, 4)
+
+[node name="Wall4" parent="." unique_id=2087504513 instance=ExtResource("4_1bvp3")]
+position = Vector2(584, 648)
+scale = Vector2(7, 4)
+
+[node name="HUD" parent="." unique_id=450207981 instance=ExtResource("5_lquwl")]
+
+[node name="ball" parent="." unique_id=1134320946 instance=ExtResource("2_h2yge")]
+position = Vector2(572, 322)
+
+[node name="Player2" parent="." unique_id=153167605 instance=ExtResource("6_7mycd")]
+position = Vector2(951.99994, 318.00003)
+scale = Vector2(2.5, 3.19)
+
+[connection signal="hit" from="." to="HUD" method="_on_main_hit"]
+[connection signal="start_game" from="HUD" to="." method="_on_hud_start_game"]
+[connection signal="body_entered" from="ball" to="." method="_on_ball_body_entered"]
